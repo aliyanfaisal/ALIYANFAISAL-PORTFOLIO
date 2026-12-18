@@ -397,8 +397,14 @@ class BlogPostController extends Controller
 
     private function downloadImage(string $url): string
     {
+        $this->assertPublicUrl($url);
+
         try {
-            $response = Http::timeout(15)->get($url);
+            $response = Http::timeout(15)->withOptions(['allow_redirects' => [
+                'max' => 3,
+                'protocols' => ['http', 'https'],
+                'on_redirect' => fn ($request, $response, $uri) => $this->assertPublicUrl((string) $uri),
+            ]])->get($url);
         } catch (ConnectionException) {
             throw ValidationException::withMessages([
                 'image_url' => 'Could not connect to the provided image URL.',
@@ -420,5 +426,27 @@ class BlogPostController extends Controller
         }
 
         return $response->body();
+    }
+
+    /**
+     * Blog images may come from any public site, but never from an internal address or an
+     * unusual port, which would let an API caller probe our own network.
+     */
+    private function assertPublicUrl(string $url): void
+    {
+        $parts = parse_url($url) ?: [];
+        $addresses = isset($parts['host']) ? (gethostbynamel($parts['host']) ?: []) : [];
+
+        $isPublic = in_array($parts['scheme'] ?? '', ['http', 'https'], true)
+            && in_array($parts['port'] ?? null, [null, 80, 443], true)
+            && ! str_contains($url, '\\')
+            && $addresses !== []
+            && collect($addresses)->every(fn (string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false);
+
+        if (! $isPublic) {
+            throw ValidationException::withMessages([
+                'image_url' => 'The image URL must point to a public web address.',
+            ]);
+        }
     }
 }

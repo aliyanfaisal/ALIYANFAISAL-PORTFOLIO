@@ -9,6 +9,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Sleep;
+use InvalidArgumentException;
 
 class LinkedInService
 {
@@ -116,16 +117,20 @@ class LinkedInService
      */
     public function publishImagePost(string $imageUrl, string $caption): array
     {
+        $this->assertSafeImageUrl($imageUrl);
+
         $accessToken = $this->getValidAccessToken();
         $memberUrn = LinkedInToken::current()->member_urn;
 
-        $imageResponse = Http::timeout(15)->get($imageUrl);
+        // Redirects are refused because the target would skip the check above.
+        $imageResponse = Http::timeout(15)->withoutRedirecting()->get($imageUrl);
 
-        if ($imageResponse->failed()) {
+        if (! $imageResponse->successful()) {
+            // The body is deliberately left out: it must never be echoed back to the caller.
             throw new LinkedInApiException(
                 "Failed to download image from {$imageUrl}.",
                 $imageResponse->status(),
-                $imageResponse->body(),
+                '',
             );
         }
 
@@ -141,6 +146,37 @@ class LinkedInService
             'urn' => $postUrn,
             'url' => "https://www.linkedin.com/feed/update/{$postUrn}/",
         ];
+    }
+
+    /**
+     * Only let the server fetch https images from our own domain, on the default port, resolving
+     * to a public address. Anything else would let an API caller probe our internal network.
+     *
+     * @throws InvalidArgumentException
+     */
+    private function assertSafeImageUrl(string $url): void
+    {
+        $parts = parse_url($url);
+
+        if (! $parts || ($parts['scheme'] ?? '') !== 'https') {
+            throw new InvalidArgumentException('image_url must be an https URL.');
+        }
+
+        $host = strtolower($parts['host'] ?? '');
+
+        if ($host !== 'aliyanfaisal.com' && ! str_ends_with($host, '.aliyanfaisal.com')) {
+            throw new InvalidArgumentException('image_url must point to aliyanfaisal.com.');
+        }
+
+        if (($parts['port'] ?? 443) !== 443 || isset($parts['user']) || isset($parts['pass']) || str_contains($url, '\\')) {
+            throw new InvalidArgumentException('image_url must not contain a custom port, credentials or backslashes.');
+        }
+
+        $ip = gethostbyname($host);
+
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            throw new InvalidArgumentException('image_url resolves to a disallowed address.');
+        }
     }
 
     /**

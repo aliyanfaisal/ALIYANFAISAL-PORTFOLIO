@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class LinkedInPostControllerTest extends TestCase
@@ -34,7 +35,7 @@ class LinkedInPostControllerTest extends TestCase
     private function fakeLinkedIn(array $overrides = []): void
     {
         Http::fake($overrides + [
-            'example.com/*' => Http::response('bytes', 200, ['Content-Type' => 'image/png']),
+            'aliyanfaisal.com/*' => Http::response('bytes', 200, ['Content-Type' => 'image/png']),
             'api.linkedin.com/rest/images?action=initializeUpload' => Http::response([
                 'value' => ['uploadUrl' => 'https://upload.linkedin.test/put', 'image' => 'urn:li:image:img1'],
             ]),
@@ -47,7 +48,7 @@ class LinkedInPostControllerTest extends TestCase
 
     private function postPayload(): array
     {
-        return ['image_url' => 'https://example.com/a.png', 'caption' => 'Hello'];
+        return ['image_url' => 'https://aliyanfaisal.com/a.png', 'caption' => 'Hello'];
     }
 
     public function test_it_publishes_a_public_post_with_the_published_lifecycle_state(): void
@@ -120,7 +121,7 @@ class LinkedInPostControllerTest extends TestCase
         $png = (string) ob_get_clean();
 
         $this->fakeLinkedIn([
-            'example.com/*' => Http::response($png, 200, ['Content-Type' => 'image/png']),
+            'aliyanfaisal.com/*' => Http::response($png, 200, ['Content-Type' => 'image/png']),
         ]);
 
         $this->postJson('/api/linkedin-post', $this->postPayload(), ['Authorization' => 'Bearer test-token'])
@@ -135,5 +136,46 @@ class LinkedInPostControllerTest extends TestCase
 
             return $info['mime'] === 'image/jpeg' && max($info[0], $info[1]) === 2048;
         });
+    }
+
+    #[DataProvider('unsafeImageUrls')]
+    public function test_it_refuses_to_fetch_unsafe_image_urls(string $url): void
+    {
+        Http::fake();
+
+        $this->postJson('/api/linkedin-post', ['image_url' => $url, 'caption' => 'Hello'], ['Authorization' => 'Bearer test-token'])
+            ->assertStatus(500)
+            ->assertJsonStructure(['message', 'linkedin_status', 'linkedin_response']);
+
+        Http::assertNothingSent();
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function unsafeImageUrls(): array
+    {
+        return [
+            'http loopback' => ['http://127.0.0.1/'],
+            'https loopback' => ['https://127.0.0.1/'],
+            'third party' => ['https://evil.com/x.png'],
+            'suffix subdomain' => ['https://aliyanfaisal.com.evil.com/x.png'],
+            'lookalike' => ['https://notaliyanfaisal.com/x.png'],
+            'custom port' => ['https://aliyanfaisal.com:15672/'],
+            'credentials' => ['https://user@aliyanfaisal.com/x.png'],
+        ];
+    }
+
+    public function test_it_does_not_follow_redirects_or_echo_the_fetched_body(): void
+    {
+        $this->fakeLinkedIn([
+            'aliyanfaisal.com/*' => Http::response('secret', 302, ['Location' => 'http://127.0.0.1/']),
+        ]);
+
+        $this->postJson('/api/linkedin-post', $this->postPayload(), ['Authorization' => 'Bearer test-token'])
+            ->assertStatus(500)
+            ->assertJson(['linkedin_response' => '']);
+
+        Http::assertSentCount(1);
     }
 }

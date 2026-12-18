@@ -265,10 +265,23 @@ class BlogPostControllerTest extends TestCase
         $this->postJson('/api/blog-posts', [
             'title' => 'Traversal Post',
             'body' => 'Body',
-            'image_url' => asset('storage/generated/../secret.png'),
+            'image_url' => 'https://example.com/storage/generated/../secret.png',
         ], $this->headers())->assertStatus(201);
 
         $this->assertMatchesRegularExpression('#^blog/traversal-post-[0-9a-f]{8}\.webp$#', BlogPost::firstOrFail()->image_path);
+    }
+
+    public function test_it_refuses_internal_image_urls_including_via_redirect(): void
+    {
+        Http::fake(['example.com/*' => Http::response('', 302, ['Location' => 'http://127.0.0.1/'])]);
+
+        foreach (['http://127.0.0.1:15672/', 'https://example.com/redirect.png'] as $url) {
+            $this->postJson('/api/blog-posts', ['title' => 'Probe', 'body' => 'Body', 'image_url' => $url], $this->headers())
+                ->assertStatus(422)
+                ->assertJsonValidationErrors(['image_url']);
+        }
+
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), '127.0.0.1'));
     }
 
     public function test_it_queues_a_push_to_cuelara_by_default(): void
@@ -439,7 +452,7 @@ class BlogPostControllerTest extends TestCase
             ],
         ], $this->headers())->assertStatus(201);
 
-        $this->assertEqualsCanonicalizing(['Plain', 'RAG Systems', 'Curated'], \App\Models\BlogPost::firstOrFail()->categories->pluck('name')->all());
+        $this->assertEqualsCanonicalizing(['Plain', 'RAG Systems', 'Curated'], BlogPost::firstOrFail()->categories->pluck('name')->all());
 
         $this->assertDatabaseHas('categories', ['slug' => 'plain', 'description' => null]);
         $this->assertDatabaseHas('categories', ['slug' => 'rag-systems', 'description' => 'Retrieval-augmented generation in production.']);

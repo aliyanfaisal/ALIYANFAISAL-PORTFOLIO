@@ -9,6 +9,7 @@ use App\Services\LinkedInService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 
 class LinkedInPostController extends Controller
 {
@@ -23,6 +24,17 @@ class LinkedInPostController extends Controller
             $post = $linkedIn->publishImagePost($data['image_url'], $data['caption']);
         } catch (LinkedInNotConnectedException $e) {
             return response()->json(['message' => $e->getMessage()], 400);
+        } catch (InvalidArgumentException $e) {
+            Log::error('LinkedIn post failed', [
+                'message' => $e->getMessage(),
+                'image_url' => $data['image_url'],
+            ]);
+
+            return response()->json([
+                'message' => $e->getMessage(),
+                'linkedin_status' => null,
+                'linkedin_response' => null,
+            ], 500);
         } catch (LinkedInApiException $e) {
             Log::error('LinkedIn post failed', [
                 'message' => $e->getMessage(),
