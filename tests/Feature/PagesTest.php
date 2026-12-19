@@ -68,6 +68,11 @@ class PagesTest extends TestCase
             ->assertSee('/notemind:note-add');
     }
 
+    public function test_crewmind_page_shows_its_diagram(): void
+    {
+        $this->get('/open-source/crewmind')->assertOk()->assertSee('images/open-source/crewmind-how-it-works.svg', false)->assertSee('are not built yet.');
+    }
+
     public function test_the_site_has_no_sales_language_and_no_links_to_other_sites(): void
     {
         foreach (['/', '/projects', '/cv', '/contact', '/projects/cuelara'] as $url) {

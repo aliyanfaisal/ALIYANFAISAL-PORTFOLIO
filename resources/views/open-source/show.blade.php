@@ -33,6 +33,14 @@
     </x-section>
 
     <x-section title="How it works">
+        @isset($item['diagram'])
+            <figure class="mt-6">
+                <div class="overflow-x-auto">
+                    <img src="{{ asset($item['diagram']['src']) }}" alt="{{ $item['diagram']['alt'] }}" width="960" height="380" loading="lazy" class="w-full border border-neutral-300" style="min-width: 640px">
+                </div>
+                <figcaption class="mt-2 mb-4 text-sm text-neutral-600">{{ $item['diagram']['caption'] }}</figcaption>
+            </figure>
+        @endisset
         <div class="space-y-3">
             @foreach ($item['how'] as $paragraph)
                 <p>{{ $paragraph }}</p>
