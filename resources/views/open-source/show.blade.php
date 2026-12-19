@@ -51,7 +51,7 @@
             </div>
 
             <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-zinc-200 pt-6 text-sm sm:grid-cols-4 dark:border-white/10">
-                @foreach ([['License', $project['license'] ?? null], ['Requires', $project['requires'] ?? null], ['Language', $project['language'] ?? null], ['Network', 'None. Runs locally']] as [$label, $value])
+                @foreach ([['License', $project['license'] ?? null], ['Requires', $project['requires'] ?? null], ['Language', $project['language'] ?? null], ['Network', $project['network'] ?? 'None. Runs locally']] as [$label, $value])
                     @if ($value)
                         <div>
                             <dt class="text-xs uppercase tracking-wide text-zinc-400">{{ $label }}</dt>
@@ -86,7 +86,7 @@
         @isset($project['install'])
             <section id="install" class="scroll-mt-24">
                 <h2 class="text-2xl font-bold text-zinc-900 dark:text-white">Install</h2>
-                <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Two commands in a terminal, then restart your Claude Code session.</p>
+                <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{{ $project['install_note'] ?? 'Two commands in a terminal, then restart your Claude Code session.' }}</p>
                 <div class="mt-5 space-y-3">
                     @foreach ($project['install'] as $command)
                         <div x-data="{ copied: false }" class="flex items-center justify-between gap-3 rounded-xl bg-zinc-950 px-4 py-3 font-mono text-sm text-zinc-100">
@@ -174,7 +174,7 @@
         @isset($project['roadmap'])
             <section>
                 <h2 class="text-2xl font-bold text-zinc-900 dark:text-white">Where it's headed</h2>
-                <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">The schema and CLI already carry fields that the commands don't fully use yet. This is the direction they point to.</p>
+                <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{{ $project['roadmap_note'] ?? 'The schema and CLI already carry fields that the commands don\'t fully use yet. This is the direction they point to.' }}</p>
                 <ul class="mt-5 space-y-2">
                     @foreach ($project['roadmap'] as $item)
                         <li class="flex gap-3 text-sm text-zinc-600 dark:text-zinc-300">

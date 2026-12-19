@@ -32,6 +32,19 @@ class OpenSourcePagesTest extends TestCase
         $this->assertStringContainsString('https://opensource.org/licenses/MIT', $html);
     }
 
+    public function test_crewmind_page_marks_unbuilt_features_as_planned(): void
+    {
+        $this->get('/open-source/crewmind')
+            ->assertOk()
+            ->assertSee('https://github.com/aliyanfaisal/crewmind', false)
+            ->assertSee('Early development')
+            ->assertSee('notes are not encrypted yet')
+            ->assertSee('Not available yet.')
+            ->assertSee('Only your own Git remote');
+
+        $this->get('/open-source')->assertSee('Crewmind');
+    }
+
     public function test_unknown_project_is_a_404(): void
     {
         $this->get('/open-source/nope')->assertNotFound();
