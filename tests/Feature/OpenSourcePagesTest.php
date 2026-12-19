@@ -16,7 +16,8 @@ class OpenSourcePagesTest extends TestCase
         $this->get('/open-source/crewmind')
             ->assertOk()
             ->assertSee('https://github.com/aliyanfaisal/crewmind', false)
-            ->assertSee('Not available yet.');
+            ->assertSee('Not available yet.')
+            ->assertSee('images/open-source/crewmind-how-it-works.svg', false);
         $this->get('/open-source/notemind')
             ->assertOk()
             ->assertSee('claude plugin install notemind@notemind')

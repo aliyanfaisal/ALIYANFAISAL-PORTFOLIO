@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">How Crewmind works: a developer and their AI assistant draft a note, scan and approve it, sign and encrypt it, and after a git push it goes to a hidden ref in the repository, then to a teammate's local index and AI assistant.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0D9488"/></marker></defs>
+<rect width="960" height="380" rx="16" fill="#FFFFFF"/>
+<text x="30" y="35" font-size="13" font-weight="600" fill="#0D9488">YOUR MACHINE</text>
+<text x="30" y="345" font-size="13" font-weight="600" fill="#0D9488">TEAMMATE'S MACHINE</text>
+<path d="M210 100H268" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 100H508" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<path d="M690 100H748" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<path d="M840 140V238" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750 280H572" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<path d="M390 280H212" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#a)"/>
+<text x="828" y="194" text-anchor="end" font-size="13" fill="#475569">after git push</text>
+<text x="661" y="268" text-anchor="middle" font-size="13" fill="#475569">sync</text>
+<rect x="30" y="60" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="120" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Developer + AI</text>
+<text x="120" y="118" text-anchor="middle" font-size="13" fill="#475569">assistant at work</text>
+<rect x="270" y="60" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="360" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Draft note</text>
+<text x="360" y="118" text-anchor="middle" font-size="13" fill="#475569">decision and why</text>
+<rect x="510" y="60" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="600" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Scan and approve</text>
+<text x="600" y="118" text-anchor="middle" font-size="13" fill="#475569">you see the exact text</text>
+<rect x="750" y="60" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="840" y="96" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Sign and encrypt</text>
+<text x="840" y="118" text-anchor="middle" font-size="13" fill="#475569">Ed25519 + age</text>
+<rect x="750" y="240" width="180" height="80" rx="12" fill="#0B1220" stroke="#0B1220" stroke-width="1.5"/>
+<text x="840" y="276" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF">Hidden Git ref</text>
+<text x="840" y="298" text-anchor="middle" font-size="13" fill="#5EEAD4">in your own repo</text>
+<rect x="390" y="240" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="480" y="276" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Teammate's index</text>
+<text x="480" y="298" text-anchor="middle" font-size="13" fill="#475569">local, searchable</text>
+<rect x="30" y="240" width="180" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="120" y="276" text-anchor="middle" font-size="16" font-weight="600" fill="#0B1220">Teammate's AI</text>
+<text x="120" y="298" text-anchor="middle" font-size="13" fill="#475569">already knows why</text>
+</svg>
