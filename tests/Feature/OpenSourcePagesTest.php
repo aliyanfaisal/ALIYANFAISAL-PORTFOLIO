@@ -9,7 +9,7 @@ class OpenSourcePagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_crewmind_is_listed_and_has_its_own_page(): void
+    public function test_projects_are_listed_and_have_their_own_pages(): void
     {
         $this->get('/')->assertOk()->assertSee('Open Source I Build')->assertSee('Crewmind');
         $this->get('/open-source')->assertOk()->assertSee(route('open-source.show', 'crewmind'), false);
@@ -17,6 +17,10 @@ class OpenSourcePagesTest extends TestCase
             ->assertOk()
             ->assertSee('https://github.com/aliyanfaisal/crewmind', false)
             ->assertSee('Not available yet.');
+        $this->get('/open-source/notemind')
+            ->assertOk()
+            ->assertSee('claude plugin install notemind@notemind')
+            ->assertSee('https://github.com/aliyanfaisal/notemind', false);
         $this->get('/open-source/nope')->assertNotFound();
 
         $this->assertStringContainsString(route('open-source.show', 'crewmind'), $this->get('/sitemap.xml')->getContent());
