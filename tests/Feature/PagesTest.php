@@ -10,7 +10,7 @@ class PagesTest extends TestCase
     {
         $urls = ['/', '/research', '/projects', '/open-source', '/reports', '/cv', '/contact',
             '/projects/cuelara', '/projects/invoiceinspect', '/projects/manajet', '/projects/gov-dashboard',
-            '/open-source/notemind', '/sitemap.xml'];
+            '/open-source/notemind', '/open-source/crewmind', '/sitemap.xml'];
 
         foreach ($urls as $url) {
             $this->get($url)->assertOk();

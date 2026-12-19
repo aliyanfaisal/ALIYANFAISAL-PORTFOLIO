@@ -302,6 +302,47 @@ return [
                 'The core is about 900 lines of Python in four modules (storage, brief, hooks and CLI).',
             ],
         ],
+        'crewmind' => [
+            'name' => 'Crewmind',
+            'tagline' => 'Shared team memory for AI coding assistants.',
+            'status' => 'Open source · MIT · Early development',
+            'license' => 'MIT',
+            'requires' => 'Node.js 22.13+ and Git',
+            'repo' => 'https://github.com/aliyanfaisal/crewmind',
+            'summary' => 'A command-line tool that keeps a team\'s decisions, constraints and work in progress as short notes inside the project\'s own Git repository. It is in early development: delivery to AI assistants and encryption are not built yet.',
+            'highlights' => [
+                ['No server', 'Notes live in a hidden Git ref in the project\'s own repository and sync with the user\'s Git credentials.'],
+                ['Notes travel with code', 'A note is released only after the commit it describes reaches the remote.'],
+                ['Conflict-free sync', 'One immutable file per note, so concurrent pushes keep every note.'],
+                ['Local index', 'A SQLite index allows listing and reading decisions offline.'],
+            ],
+            'install' => [
+                'git clone https://github.com/aliyanfaisal/crewmind.git',
+                'cd crewmind && corepack enable pnpm && pnpm install && pnpm build',
+                'alias crewmind="node $PWD/packages/cli/dist/index.js"',
+            ],
+            'commands' => [
+                ['crewmind init', 'Create or join the team memory for a repository.'],
+                ['crewmind note <text>', 'Save a decision, constraint, issue, change, handoff or note.'],
+                ['crewmind sync', 'Send released notes and fetch the team\'s.'],
+                ['crewmind status', 'Show what is queued, waiting for a push, or synced.'],
+                ['crewmind decisions', 'List active decisions.'],
+                ['crewmind show <id>', 'Show one note in full.'],
+                ['crewmind reindex', 'Rebuild the local index from the hidden ref.'],
+            ],
+            'how' => [
+                'Commits are built with low-level Git plumbing in a separate bare cache, so the developer\'s checkout is never modified. Everything read from the remote is validated before it is stored.',
+                'The code is strict TypeScript in a pnpm monorepo, tested on Linux, macOS and Windows, including concurrent pushes against a real Git remote.',
+                'Notes are stored unencrypted at this stage, so the tool is only suited to private test repositories.',
+            ],
+            'roadmap' => [
+                'Secret and personal data scanner with review before sharing.',
+                'Relevance ranking for the task at hand.',
+                'MCP server and hooks for AI coding assistants.',
+                'End-to-end encryption and signed notes.',
+                'Detection of conflicting decisions across teammates and branches.',
+            ],
+        ],
     ],
 
     'reports' => [
