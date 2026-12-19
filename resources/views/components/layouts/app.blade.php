@@ -36,7 +36,7 @@
 <body class="min-h-screen">
     <div class="mx-auto max-w-3xl px-5 py-8 sm:py-12">
         <header class="border-b border-neutral-300 pb-4">
-            <a href="{{ route('home') }}" class="font-serif text-2xl font-bold text-neutral-900 no-underline hover:underline">{{ $person['name'] }}</a>
+            <a href="{{ route('home') }}" class="font-serif text-2xl font-bold text-accent no-underline hover:underline">{{ $person['name'] }}</a>
             <nav class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Main">
                 @foreach ($nav as [$label, $route, $pattern])
                     <a href="{{ route($route) }}" @class(['no-underline hover:underline', 'font-semibold text-neutral-900' => request()->routeIs($pattern)]) @if (request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>

@@ -12,5 +12,6 @@
 @layer base {
     html { @apply bg-white text-neutral-900 antialiased; }
     body { @apply font-sans text-[16px] leading-relaxed; }
+    h1, h2, h3 { @apply text-accent; }
     a { @apply text-accent underline decoration-neutral-300 underline-offset-2 hover:decoration-accent; }
 }
