@@ -120,6 +120,12 @@ return [
             ['crewmind reindex', 'Rebuild the local index from the hidden ref.', false],
         ],
 
+        'diagram' => [
+            'src' => 'images/open-source/crewmind-how-it-works.svg',
+            'alt' => 'How Crewmind works: a note is drafted, approved, encrypted and shared through a hidden Git ref to a teammate\'s AI assistant',
+            'caption' => 'The full design. Scan and approve, sign and encrypt, and delivery to a teammate\'s AI assistant are not built yet.',
+        ],
+
         'how_it_works' => [
             ['Git as the database', 'Commits are built with low-level Git plumbing in a separate bare cache, so the developer\'s checkout is never modified.'],
             ['Conflict-free by design', 'One immutable file per note, so concurrent writes never clash.'],

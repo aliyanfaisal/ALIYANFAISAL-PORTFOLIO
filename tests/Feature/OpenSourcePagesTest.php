@@ -40,6 +40,7 @@ class OpenSourcePagesTest extends TestCase
             ->assertSee('Early development')
             ->assertSee('notes are not encrypted yet')
             ->assertSee('Not available yet.')
+            ->assertSee('images/open-source/crewmind-how-it-works.svg', false)
             ->assertSee('Only your own Git remote');
 
         $this->get('/open-source')->assertSee('Crewmind');

@@ -127,6 +127,14 @@
         @isset($project['how_it_works'])
             <section>
                 <h2 class="text-2xl font-bold text-zinc-900 dark:text-white">How it works</h2>
+                @isset($project['diagram'])
+                    <figure class="mt-6">
+                        <div class="overflow-x-auto">
+                            <img src="{{ asset($project['diagram']['src']) }}" alt="{{ $project['diagram']['alt'] }}" width="960" height="380" loading="lazy" class="w-full rounded-2xl border border-zinc-200 dark:border-white/10" style="min-width: 640px">
+                        </div>
+                        <figcaption class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">{{ $project['diagram']['caption'] }}</figcaption>
+                    </figure>
+                @endisset
                 <ol class="mt-6 space-y-5 border-l border-zinc-200 pl-6 dark:border-white/10">
                     @foreach ($project['how_it_works'] as [$heading, $text])
                         <li class="relative">
